@@ -17,7 +17,7 @@ Bu dosya, her hafta çalışan zamanlanmış görevin talimatıdır. Görev paza
 | Pazartesi | 20:30 | Carousel (POST) | **Bu hafta bitenler**: Pazartesi–Pazar arasında biten, farklı kategorilerden 6 kampanya |
 | Salı | 20:30 | REEL | **Kategori Reels**: haftanın kategorisi (sırayla: Market → Yeme & İçme → Seyahat → Hat & İnternet → Giyim → Elektronik → Eğlence & Kültür) |
 | Perşembe | 20:30 | REEL | **İkinci kategori Reels** (sıradaki kategori) ya da güncel bir konu (yılbaşı, maaş günü, tatil, okul) |
-| Cuma | 19:00 | TRIAL_REEL | **Hafta sonu Reels**: yeme-içme, eğlence, seyahat karışık; takipçi olmayanlara gösterilir |
+| Cuma | 19:00 | REEL | **Hafta sonu Reels**: yeme-içme, eğlence, seyahat karışık |
 
 **Ayı 20'ye tamamlama:** Metricool ücretsiz planı ayda 20 yayın sayar (yalnız yayınlananlar; ay başında sıfırlanır). Her çalışmada bu ay yayınlanan + planlanan paylaşımları say. Ayın kalan haftalarına 4'er paylaşım düşüldükten sonra hâlâ boşluk varsa, boşluğu şu sırayla doldur: (1) ayın son 3 günü içinde **Ay sonu Reels**'i (20:30), (2) Çarşamba 20:30 ek bir Carousel ("Bu hafta yeni gelenler" ya da bir kategori listesi), (3) Pazar 20:30 ek bir Reels. Aynı güne en fazla 2 paylaşım; iki paylaşım arasında en az 3 saat. **Toplam asla 20'yi geçmesin.**
 
@@ -43,7 +43,7 @@ Bu dosya, her hafta çalışan zamanlanmış görevin talimatıdır. Görev paza
 6. **Yayınla.** Çıktıları `media/YYYY-MM-DD/` altına kopyala, commit'le ve `main`'e push'la (commit mesajı Türkçe, kısa). Push'tan sonra raw adresinin açıldığını `curl -sI` ile doğrula.
 7. **Planla.** Metricool `createScheduledPost`:
    - Carousel: `instagramData.type = "POST"`, `media` = slayt adresleri sırayla.
-   - Reels: `instagramData.type = "REEL"` (Cuma için `"TRIAL_REEL"`), `showReelOnFeed: true`.
+   - Reels: `instagramData.type = "REEL"`, `showReelOnFeed: true`. TRIAL_REEL kullanma (hesap küçükken normal Reels profilde kalır, daha iyi).
    - `autoPublish: true`, `draft: false`, `providers: [{"network":"instagram"}]`.
 8. **Özet.** Görevin son mesajında kullanıcıya Türkçe, kısa bir özet ver: hangi gün, saat, tür, açıklamanın ilk satırı, Metricool `plannerUrl`'leri. "İtirazın varsa Metricool'dan silebilir ya da bana yazabilirsin" de.
 9. **Yorum listesi (isteğe bağlı, sadece öneri).** Kullanıcının elle yorum yapabileceği 5 paylaşım önerisi ve her biri için doğal, reklamsız bir yorum taslağı. Asla kendin yorum yapma.
