@@ -10,14 +10,18 @@ Bu dosya, her hafta çalışan zamanlanmış görevin talimatıdır. Görev paza
   `https://raw.githubusercontent.com/caneersahin/firsatopya-social-media/main/media/...`
 - Metricool ücretsiz planı: **ayda en fazla 20 paylaşım.** Planlamadan önce `getScheduledPosts` ile bu ay yayınlanan ve planlanan paylaşımları say; sınırı aşma.
 
-## Haftalık plan (3 paylaşım, gerekirse 4)
+## Haftalık plan (4 paylaşım; ay toplamı 20'ye tamamlanır)
 
 | Gün | Saat (TR) | Tür | İçerik |
 |---|---|---|---|
 | Pazartesi | 20:30 | Carousel (POST) | **Bu hafta bitenler**: Pazartesi–Pazar arasında biten, farklı kategorilerden 6 kampanya |
-| Çarşamba | 20:30 | REEL | **Kategori Reels**: haftanın kategorisi (sırayla: Market → Yeme & İçme → Seyahat → Hat & İnternet → Giyim → Elektronik → Eğlence & Kültür) |
+| Salı | 20:30 | REEL | **Kategori Reels**: haftanın kategorisi (sırayla: Market → Yeme & İçme → Seyahat → Hat & İnternet → Giyim → Elektronik → Eğlence & Kültür) |
+| Perşembe | 20:30 | REEL | **İkinci kategori Reels** (sıradaki kategori) ya da güncel bir konu (yılbaşı, maaş günü, tatil, okul) |
 | Cuma | 19:00 | TRIAL_REEL | **Hafta sonu Reels**: yeme-içme, eğlence, seyahat karışık; takipçi olmayanlara gösterilir |
-| (Ayın son 3 günü içindeyse) | 20:30 | REEL | **Ay sonu**: o ay biten kampanyalar; Cuma'nın yerine geçebilir |
+
+**Ayı 20'ye tamamlama:** Metricool ücretsiz planı ayda 20 yayın sayar (yalnız yayınlananlar; ay başında sıfırlanır). Her çalışmada bu ay yayınlanan + planlanan paylaşımları say. Ayın kalan haftalarına 4'er paylaşım düşüldükten sonra hâlâ boşluk varsa, boşluğu şu sırayla doldur: (1) ayın son 3 günü içinde **Ay sonu Reels**'i (20:30), (2) Çarşamba 20:30 ek bir Carousel ("Bu hafta yeni gelenler" ya da bir kategori listesi), (3) Pazar 20:30 ek bir Reels. Aynı güne en fazla 2 paylaşım; iki paylaşım arasında en az 3 saat. **Toplam asla 20'yi geçmesin.**
+
+**Story:** Story de Metricool'da paylaşım sayılabilir; hakkı Story'ye harcama. Kullanıcıya özette "Reels'i yayınlandıktan sonra hikâyende paylaş" hatırlatması yap (elle, sayılmaz).
 
 ## Adımlar
 
