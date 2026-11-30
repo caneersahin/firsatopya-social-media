@@ -1,0 +1,77 @@
+{
+ "slug": "ornek-reel",
+ "cover": {
+  "kicker": "30 Kasım – 6 Aralık",
+  "title": [
+   "Bu hafta",
+   "bitenler"
+  ],
+  "subtitle": "Kaçmadan bak, beğendiğini kaydet."
+ },
+ "header": "Bu hafta bitenler",
+ "items": [
+  {
+   "source": "Enuygun",
+   "initial": "E",
+   "color": "#0e7490",
+   "category": "Seyahat",
+   "title": "Azerbaijan Airlines biletlerinde indirim",
+   "gain": "%25'e varan",
+   "deadline": "Son gün 5 Aralık",
+   "urgent": false
+  },
+  {
+   "source": "Türk Telekom",
+   "initial": "T",
+   "color": "#1d4ed8",
+   "category": "Giyim",
+   "title": "LC Waikiki Outlet'te indirim",
+   "gain": "300 TL indirim",
+   "deadline": "Son gün 31 Aralık"
+  },
+  {
+   "source": "Ziraat Bankkart",
+   "initial": "Z",
+   "color": "#15803d",
+   "category": "Kitap",
+   "title": "TROY kartla D&R'da indirim",
+   "gain": "1.000 TL'ye varan",
+   "deadline": "Son gün 31 Aralık"
+  },
+  {
+   "source": "Akbank",
+   "initial": "A",
+   "color": "#be123c",
+   "category": "Üniversiteli",
+   "title": "KYK yurt ödemelerinde iade",
+   "gain": "%50 iade",
+   "deadline": "Son gün 31 Aralık"
+  },
+  {
+   "source": "Türk Telekom",
+   "initial": "T",
+   "color": "#1d4ed8",
+   "category": "Hediye",
+   "title": "Hızlı Çiçek'te indirim",
+   "gain": "%20 indirim",
+   "deadline": "Son gün 31 Aralık"
+  }
+ ],
+ "note": "Kampanyalar 30 Kasım 2026'da firsatopya.com'da yer alanlardan örneklerdir. Koşullar değişebilir.",
+ "hook": [
+  "Hafta sonu",
+  "planın var mı?"
+ ],
+ "hook2": [
+  "Uçaktan kitaba,",
+  "fırsatı hazır."
+ ],
+ "query": "hafta sonu",
+ "chip": "Seyahat",
+ "end": [
+  "Ne yapacaksan,",
+  "bir fırsatı",
+  "vardır."
+ ],
+ "music_seed": 11
+}

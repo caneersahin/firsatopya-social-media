@@ -1,0 +1,12 @@
+@font-face{font-family:PJS;font-weight:500;src:url(../tools/fonts/plus-jakarta-sans-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:PJS;font-weight:700;src:url(../tools/fonts/plus-jakarta-sans-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:PJS;font-weight:800;src:url(../tools/fonts/plus-jakarta-sans-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:PJS;font-weight:500;src:url(../tools/fonts/plus-jakarta-sans-latin-ext-500-normal.woff2);unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+20A0-20CF,U+2C60-2C7F}
+@font-face{font-family:PJS;font-weight:700;src:url(../tools/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2);unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+20A0-20CF,U+2C60-2C7F}
+@font-face{font-family:PJS;font-weight:800;src:url(../tools/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2);unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+20A0-20CF,U+2C60-2C7F}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#1f3c8f}
+.stage{position:relative;overflow:hidden;background:#1f3c8f;font-family:PJS,sans-serif;color:#fff}
+.ring{position:absolute;border-radius:50%;border:3px dashed rgba(251,191,36,.32)}
+.bd{flex:none;border-radius:14px;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.pill{background:#fbbf24;color:#1f2a44;font-weight:800;border-radius:999px;white-space:nowrap}

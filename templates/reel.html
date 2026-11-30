@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<script src="logo.js"></script>
+<style>
+html,body{width:1080px;height:1920px}
+#stage{width:1080px;height:1920px}
+.h{position:absolute;left:90px;right:90px;top:250px;margin:0;font-size:96px;line-height:1.04;font-weight:800;letter-spacing:-3px;opacity:0}
+.h span{color:#fbbf24}
+.card{position:absolute;left:0;top:0;width:440px;background:#fff;color:#0f1b3d;border-radius:28px;padding:28px 30px;box-shadow:0 30px 60px rgba(5,14,44,.45);display:flex;flex-direction:column;gap:16px;opacity:0}
+#phone{position:absolute;left:150px;top:540px;width:780px;height:940px;background:#fff;border-radius:60px;color:#0f1b3d;padding:40px 36px;box-shadow:0 50px 100px rgba(5,14,44,.5);opacity:0;overflow:hidden}
+.srch{display:flex;align-items:center;gap:16px;height:92px;padding:0 26px;border-radius:26px;background:#eef2fb;border:3px solid #1f3c8f;font-size:34px;font-weight:700}
+.chip{flex:none;padding:12px 22px;border-radius:999px;background:#eef2fb;color:#1f3c8f;font-size:22px;font-weight:700}
+.row{display:flex;align-items:center;gap:20px;height:116px;border-bottom:2px solid #eef2fb;opacity:0}
+.rt{font-size:26px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm{display:flex;gap:12px;align-items:center;font-size:19px;font-weight:700;color:#55627f;margin-top:8px;white-space:nowrap}
+.rp{background:#fef3c7;color:#7a4b00;padding:4px 12px;border-radius:999px;font-weight:800}
+#notif{position:absolute;left:100px;right:100px;top:0;background:#0f1b3d;border-radius:34px;padding:28px 32px;display:flex;gap:22px;align-items:center;box-shadow:0 34px 70px rgba(5,14,44,.55);opacity:0;z-index:10}
+#tap{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:rgba(255,255,255,.55);border:4px solid #fff;opacity:0;box-shadow:0 6px 20px rgba(0,0,0,.3);z-index:20}
+#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:400px;text-align:center}
+#end > *{opacity:0}
+.el{font-size:84px;font-weight:800;letter-spacing:-2.5px;line-height:1.1}
+</style>
+</head>
+<body>
+<div id="stage" class="stage">
+  <div class="ring" id="ring" style="right:-260px;top:-260px;width:760px;height:760px"></div>
+  <div class="ring" id="ring2" style="left:-320px;bottom:-320px;width:820px;height:820px;opacity:.7"></div>
+  <div id="heads"></div>
+  <div id="cards"></div>
+  <div id="phone"></div>
+  <div id="notif"></div>
+  <div id="tap"></div>
+  <div id="end"></div>
+</div>
+<script>
+const D = window.DATA;
+const hl = (a) => `${esc(a[0])}<br><span>${esc(a[1]||'')}</span>`;
+const H = [
+  ['h1', D.hook, 0.15, 3.1],
+  ['h2', D.hook2, 3.3, 5.35],
+  ['h3', D.gather || ['Hepsi','tek yerde.'], 5.5, 6.85],
+  ['h4', D.search_head || ['Ne yapacaksan','yaz.'], 7.0, 10.0],
+  ['h5', ['Beğendiğini','kaydet.'], 10.1, 11.3],
+  ['h6', ['Bitmeden önce','haber verelim.'], 11.45, 14.0],
+];
+document.getElementById('heads').innerHTML = H.map(([id,a])=>`<h1 class="h" id="${id}" style="font-size:${Math.max(...a.map(s=>s.length))>15?78:96}px">${hl(a)}</h1>`).join('');
+const C=[[60,560,-8,-760,-260],[590,520,7,820,-320],[40,880,5,-860,160],[600,920,-6,900,220],[330,750,-2,0,1300]];
+const items = D.items.slice(0,5);
+document.getElementById('cards').innerHTML = items.map((it,k)=>`
+ <div class="card" id="c${k}"><div style="display:flex;align-items:center;gap:14px"><div class="bd" style="width:52px;height:52px;font-size:26px;background:${it.color}">${esc(it.initial)}</div><div style="font-size:22px;font-weight:700;color:#55627f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(it.source)}${it.category?' · '+esc(it.category):''}</div></div>
+ <div style="font-size:30px;font-weight:800;line-height:1.22">${esc(it.title)}</div>
+ <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="pill" style="font-size:22px;padding:7px 15px">${esc(it.gain)}</span><span style="font-size:21px;font-weight:700;color:#55627f">${esc(it.deadline)}</span></div></div>`).join('');
+const rows = items.slice(0,4);
+document.getElementById('phone').innerHTML = `
+  <div class="srch">${ICON.search('#1f3c8f',36)}<span id="q"></span><span id="caret" style="color:#1f3c8f;font-weight:500;margin-left:-12px">|</span><span id="ph" style="color:#8a95b0;font-weight:600;font-size:28px;margin-left:-14px">Ne yapacaksın?</span></div>
+  <div style="display:flex;gap:12px;margin-top:22px;white-space:nowrap;overflow:hidden">${[D.chip||'Hepsi','Market','Seyahat','Yeme & İçme','Hat & İnternet'].filter((v,i,a)=>a.indexOf(v)===i).slice(0,4).map((c,i)=>`<span class="chip" ${i==0?'id="chip1"':''}>${esc(c)}</span>`).join('')}</div>
+  <div style="display:flex;gap:40px;border-bottom:2px solid #e3e8f4;font-size:24px;font-weight:700;margin-top:22px"><span style="padding-bottom:14px;border-bottom:5px solid #1f3c8f;margin-bottom:-2px">Hepsi</span><span style="color:#7a86a3;padding-bottom:14px">Yeni</span><span style="color:#7a86a3;padding-bottom:14px">Bitiyor</span></div>
+  ${rows.map((it,k)=>`<div class="row" id="r${k}"><div class="bd" style="width:66px;height:66px;border-radius:18px;font-size:30px;background:${it.color}">${esc(it.initial)}</div><div style="flex:1;min-width:0"><div class="rt">${esc(it.title)}</div><div class="rm"><span>${esc(it.source)}</span><span class="rp">${esc(it.gain)}</span><span style="color:#b45309">${esc(it.deadline)}</span></div></div><span ${k==0?'id="bm0"':''} style="display:inline-flex">${ICON.bookmark('#9aa6c2')}</span></div>`).join('')}`;
+const n0 = rows[0];
+document.getElementById('notif').innerHTML = `<div style="flex:none;width:76px;height:76px;border-radius:20px;background:#fbbf24;display:flex;align-items:center;justify-content:center">${ICON.bell('#0f1b3d')}</div>
+  <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><div style="font-size:20px;color:#9fb3ea;font-weight:700">Fırsatopya · şimdi</div><div style="font-size:29px;font-weight:800">Kaydettiğin kampanya yarın bitiyor</div><div style="font-size:23px;color:#c7d3f5;font-weight:500;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(n0.source)}: ${esc(n0.title)}</div></div>`;
+const E = D.end || ['Ne yapacaksan,','bir fırsatı','vardır.'];
+document.getElementById('end').innerHTML = `<div id="e0">${LOGO(220)}</div><div id="e1" style="margin-top:36px">${WORDMARK(108)}</div>
+  <div id="e2" class="el" style="margin-top:56px">${esc(E[0])}</div><div id="e3" class="el">${esc(E[1])}</div><div id="e4" class="el" style="color:#fbbf24">${esc(E[2])}</div>
+  <div id="e5" style="margin-top:64px;background:#fbbf24;color:#0f1b3d;font-size:46px;font-weight:800;padding:26px 52px;border-radius:999px">firsatopya.com</div>
+  <div id="e6" style="margin-top:30px;font-size:30px;font-weight:700;color:#dbe4ff">Ücretsiz · iPhone'da App Store'da · Web'de</div>
+  <div id="e7" style="margin-top:46px;font-size:22px;font-weight:500;color:#9fb3ea;max-width:840px;line-height:1.4">${esc(D.note||'')} Katılım kampanyanın kendi sayfasında.</div>`;
+
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eb=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const Q = D.query || '';
+window.DURATION = 19.0;
+window.render = function(t){
+  $('ring').style.transform=`rotate(${t*6}deg)`; $('ring2').style.transform=`rotate(${-t*4}deg)`;
+  for(const [id,,a,b] of H){ const i=eo(p(t,a,a+0.4)), o=p(t,b-0.3,b);
+    $(id).style.opacity=(i*(1-o)).toFixed(3); $(id).style.transform=`translateY(${(1-i)*40-o*30}px)`; }
+  C.slice(0,items.length).forEach(([x,y,r,dx,dy],k)=>{
+    const el=$('c'+k), s=0.25+k*0.42, inn=eo(p(t,s,s+0.7)), fl=Math.sin(t*1.6+k*1.3)*7;
+    let X=x+dx*(1-inn), Y=y+dy*(1-inn)+fl, R=r+(1-inn)*r*4, S=1, O=p(t,s,s+0.2);
+    const sh=p(t,3.3,5.3); if(sh>0&&sh<1) X+=Math.sin(t*40+k)*2.2*Math.sin(sh*Math.PI);
+    const g=eio(p(t,5.45+k*0.07,6.15+k*0.07));
+    if(g>0){X+=(320-X)*g;Y+=(1000-Y)*g;R*=(1-g);S=1-0.75*g;O*=(1-p(g,0.55,1));}
+    el.style.opacity=O.toFixed(3); el.style.transform=`translate(${X}px,${Y}px) rotate(${R}deg) scale(${S})`; el.style.zIndex=k==4?3:1;
+  });
+  const ph=p(t,5.95,6.75), phOut=eio(p(t,14.0,14.6));
+  $('phone').style.opacity=(Math.min(1,ph*2)*(1-phOut)).toFixed(3);
+  $('phone').style.transform=`translateY(${phOut*-60}px) scale(${(0.55+0.45*eb(ph))*(1-0.3*phOut)})`;
+  const typed=Math.floor(cl((t-7.3)/0.1,0,Q.length));
+  $('q').textContent=Q.slice(0,typed); $('ph').style.display=typed>0?'none':'inline';
+  $('caret').style.opacity=(Math.floor(t*2.5)%2===0||(t>7.3&&t<7.3+Q.length*0.1))?1:0;
+  const chipOn=t>7.4+Q.length*0.1; $('chip1').style.background=chipOn?'#1f3c8f':'#eef2fb'; $('chip1').style.color=chipOn?'#fff':'#1f3c8f';
+  const r0=7.6+Q.length*0.1;
+  rows.forEach((_,k)=>{const r=eo(p(t,r0+k*0.16,r0+0.5+k*0.16));$('r'+k).style.opacity=r;$('r'+k).style.transform=`translateY(${(1-r)*50}px)`;});
+  const bm=$('bm0'), tp=$('tap'), tapA=p(t,10.2,10.55), tapB=p(t,10.55,10.95);
+  if(t>10.15&&t<11.05){ const rc=bm.getBoundingClientRect(), tx=rc.left+rc.width/2, ty=rc.top+rc.height/2;
+    tp.style.left=(tx+60*(1-eo(tapA)))+'px'; tp.style.top=(ty+90*(1-eo(tapA)))+'px';
+    tp.style.opacity=(Math.min(1,tapA*3)*(1-tapB)).toFixed(3); tp.style.transform=`scale(${t<10.55?1:1-0.2*Math.sin(tapB*Math.PI)})`;
+  } else tp.style.opacity=0;
+  const saved=t>10.6; bm.innerHTML=saved?ICON.bookmark('#d29a0c','#fbbf24'):ICON.bookmark('#9aa6c2');
+  bm.style.transform=`scale(${1+0.45*Math.sin(p(t,10.6,10.9)*Math.PI)})`;
+  const n=p(t,11.6,12.25), nOut=eio(p(t,13.85,14.35));
+  $('notif').style.opacity=(Math.min(1,n*2)*(1-nOut)).toFixed(3);
+  $('notif').style.transform=`translateY(${-260+860*eb(n)-nOut*200}px)`;
+  [['e0',14.5,'b'],['e1',14.85],['e2',15.25],['e3',15.5],['e4',15.75],['e5',16.2,'b'],['e6',16.5],['e7',16.75]].forEach(([id,a,k])=>{
+    const v=p(t,a,a+0.5), el=$(id); el.style.opacity=Math.min(1,v*2).toFixed(3);
+    el.style.transform=k==='b'?`scale(${0.5+0.5*eb(v)})`:`translateY(${(1-eo(v))*40}px)`;});
+};
+render(0);
+</script>
+</body>
+</html>

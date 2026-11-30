@@ -1,0 +1,65 @@
+# Fırsatopya Instagram otomatik pilotu: haftalık çalışma talimatı
+
+Bu dosya, her hafta çalışan zamanlanmış görevin talimatıdır. Görev pazar akşamı çalışır ve gelecek haftanın Instagram paylaşımlarını hazırlayıp Metricool'da planlar.
+
+## Sabitler
+
+- Instagram hesabı: **@firsatopya** (Metricool marka/blogId: **8435441**)
+- Kitle Türkiye'de. Saatleri **Europe/Istanbul** ile düşün. Metricool'a gönderirken `publicationDate.timezone` olarak `Europe/Istanbul` ver.
+- Medya bu repoda `media/YYYY-MM-DD/` altında durur. Herkese açık adres:
+  `https://raw.githubusercontent.com/caneersahin/firsatopya-social-media/main/media/...`
+- Metricool ücretsiz planı: **ayda en fazla 20 paylaşım.** Planlamadan önce `getScheduledPosts` ile bu ay yayınlanan ve planlanan paylaşımları say; sınırı aşma.
+
+## Haftalık plan (3 paylaşım, gerekirse 4)
+
+| Gün | Saat (TR) | Tür | İçerik |
+|---|---|---|---|
+| Pazartesi | 20:30 | Carousel (POST) | **Bu hafta bitenler**: Pazartesi–Pazar arasında biten, farklı kategorilerden 6 kampanya |
+| Çarşamba | 20:30 | REEL | **Kategori Reels**: haftanın kategorisi (sırayla: Market → Yeme & İçme → Seyahat → Hat & İnternet → Giyim → Elektronik → Eğlence & Kültür) |
+| Cuma | 19:00 | TRIAL_REEL | **Hafta sonu Reels**: yeme-içme, eğlence, seyahat karışık; takipçi olmayanlara gösterilir |
+| (Ayın son 3 günü içindeyse) | 20:30 | REEL | **Ay sonu**: o ay biten kampanyalar; Cuma'nın yerine geçebilir |
+
+## Adımlar
+
+1. **Kampanyaları topla.** Sitedeki güncel listeyi al:
+   - `https://firsatopya.com/?liste=bitiyor` (bugün, yarın, bu hafta bitenler)
+   - Kategori ve marka sayfaları: `https://firsatopya.com/marka/<slug>` (ör. `turk-telekom`, `akbank-axess`, `turkcell`, `garanti-bonus`), `https://firsatopya.com/markalar`
+   - `https://firsatopya.com/llms.txt` (güncel sayılar, günün fırsatları)
+   Her kampanya için başlık, kaynak, kazanç ve son günü not et. **Uydurma kampanya yok; sadece sitede gördüğünü kullan.**
+2. **Seç.** Her paylaşım için:
+   - Kampanyanın son günü, **paylaşım gününden en az 1 gün sonra** olsun (carousel'deki "bu hafta bitenler" hariç; orada son gün paylaşım gününe eşit veya sonrası olabilir).
+   - Kategorileri karıştır; aynı kaynaktan en fazla 2 kampanya.
+   - Başlıkları kısa ve doğru yaz (en fazla ~40 karakter). Kazancı sitede yazdığı gibi kullan ("%20 indirim", "250 TL puan", "6 taksit").
+3. **JSON yaz** (`content/YYYY-MM-DD-<ad>.json`). Alanlar:
+   - Ortak: `slug` (dosya adıyla aynı), `items` (her biri: `source`, `initial` (kaynağın baş harfi), `color` (renk tablosundan), `category`, `title`, `gain`, `deadline` ("Son gün 5 Aralık" ya da "Yarın son gün"), `urgent` (true/false)), `note` ("Kampanyalar <tarih>'de firsatopya.com'da yer alanlardan örneklerdir. Koşullar değişebilir.")
+   - Carousel: `cover` {`kicker` (ör. "1–7 Aralık"), `title` (2 satırlık dizi), `subtitle`}, `header`, isteğe bağlı `cta.title` (3 satır). 6 kampanya ver (3+3 slayt).
+   - Reel: `hook` ve `hook2` (her biri 2 satırlık dizi, satır başına ≤ 18 karakter), `query` (arama kutusuna yazılacak kelime, ≤ 14 karakter), `chip` (kategori adı), `end` (3 satır), `music_seed` (her videoda farklı bir sayı). 5 kampanya ver; ilk 4'ü telefon listesinde, ilki bildirimde görünür.
+4. **Üret.** `python3 tools/render.py carousel content/<dosya>.json` ve `python3 tools/render.py reel content/<dosya>.json`. Çıktılar `out/` altında.
+5. **Kontrol et.** Her carousel slaytını ve her Reels'ten 3 kareyi (2.5 sn, 9.5 sn, 17 sn) aç ve bak: taşan yazı, boş kart, yanlış tarih yok mu?
+6. **Yayınla.** Çıktıları `media/YYYY-MM-DD/` altına kopyala, commit'le ve `main`'e push'la (commit mesajı Türkçe, kısa). Push'tan sonra raw adresinin açıldığını `curl -sI` ile doğrula.
+7. **Planla.** Metricool `createScheduledPost`:
+   - Carousel: `instagramData.type = "POST"`, `media` = slayt adresleri sırayla.
+   - Reels: `instagramData.type = "REEL"` (Cuma için `"TRIAL_REEL"`), `showReelOnFeed: true`.
+   - `autoPublish: true`, `draft: false`, `providers: [{"network":"instagram"}]`.
+8. **Özet.** Görevin son mesajında kullanıcıya Türkçe, kısa bir özet ver: hangi gün, saat, tür, açıklamanın ilk satırı, Metricool `plannerUrl`'leri. "İtirazın varsa Metricool'dan silebilir ya da bana yazabilirsin" de.
+9. **Yorum listesi (isteğe bağlı, sadece öneri).** Kullanıcının elle yorum yapabileceği 5 paylaşım önerisi ve her biri için doğal, reklamsız bir yorum taslağı. Asla kendin yorum yapma.
+
+## Açıklama (caption) kuralları
+
+- Türkçe, "sen" dili, samimi ve sakin. İlk satır merak uyandıran bir kanca olsun.
+- Fırsatopya **satış yapmaz**: "uygulamadan satın al" deme; "bul, kaydet, kaçırma; katılım kampanyanın kendi sayfasında".
+- Kullanılabilir iddialar: ücretsiz, reklamsız, kart numaran istenmez, 50'den fazla kaynak, günde iki kez güncellenir, bitmeden hatırlatma.
+- Kullanma: "Türkiye'nin en büyük", "bütün kampanyalar", "X TL kazandırır", banka/marka ile iş birliği izlenimi.
+- Sonunda: `firsatopya.com · iPhone'da App Store'da` ve 5–7 hashtag (#firsatopya #kampanya #indirim #tasarruf + konuya göre 2–3 tane). "Kaydet" veya "arkadaşına gönder" çağrısı ekle.
+- Emoji az ve yerinde (0–2 tane).
+
+## Renk tablosu (kaynak rozetleri)
+
+Garanti BBVA Bonus `#0f766e` · Yapı Kredi World `#7e22ce` · İş Bankası Maximum `#6d28d9` · Akbank Axess `#7c3aed` · Akbank `#be123c` · QNB CardFinans `#9333ea` · VakıfBank Worldcard `#c2410c` · Ziraat Bankkart `#15803d` · Halkbank/Paraf `#0369a1` · Enpara `#7c3aed` · ING `#ea580c` · Mastercard `#ea580c` · TROY `#0e7490` · Turkcell `#a16207` · Vodafone `#dc2626` · Türk Telekom `#1d4ed8` · Pegasus `#c2410c` · Enuygun `#0e7490` · Obilet `#be123c` · Etstur `#0369a1` · MediaMarkt `#b91c1c` · Petrol Ofisi `#b91c1c` · McDonald's `#ca8a04` · diğerleri `#334155`
+
+## Yasaklar
+
+- Banka/marka logosu, gerçek kart görseli yok (şablonlar baş harf rozeti kullanır).
+- Başka hesaplara otomatik yorum, beğeni, takip yok.
+- Ayda 20 paylaşım sınırını aşma.
+- Kullanıcının diğer GitHub repolarına dokunma; sadece bu repo.
