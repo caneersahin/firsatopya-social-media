@@ -53,7 +53,7 @@ document.getElementById('cards').innerHTML = items.map((it,k)=>`
  <div class="card" id="c${k}"><div style="display:flex;align-items:center;gap:14px"><div class="bd" style="width:52px;height:52px;font-size:26px;background:${it.color}">${esc(it.initial)}</div><div style="font-size:22px;font-weight:700;color:#55627f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(it.source)}${it.category?' · '+esc(it.category):''}</div></div>
  <div style="font-size:30px;font-weight:800;line-height:1.22">${esc(it.title)}</div>
  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="pill" style="font-size:22px;padding:7px 15px">${esc(it.gain)}</span><span style="font-size:21px;font-weight:700;color:#55627f">${esc(it.deadline)}</span></div></div>`).join('');
-const rows = items.slice(0,4);
+const rows = items.slice(0,5);
 document.getElementById('phone').innerHTML = `
   <div class="srch">${ICON.search('#1f3c8f',36)}<span id="q"></span><span id="caret" style="color:#1f3c8f;font-weight:500;margin-left:-12px">|</span><span id="ph" style="color:#8a95b0;font-weight:600;font-size:28px;margin-left:-14px">Ne yapacaksın?</span></div>
   <div style="display:flex;gap:12px;margin-top:22px;white-space:nowrap;overflow:hidden">${[D.chip||'Hepsi','Market','Seyahat','Yeme & İçme','Hat & İnternet'].filter((v,i,a)=>a.indexOf(v)===i).slice(0,4).map((c,i)=>`<span class="chip" ${i==0?'id="chip1"':''}>${esc(c)}</span>`).join('')}</div>

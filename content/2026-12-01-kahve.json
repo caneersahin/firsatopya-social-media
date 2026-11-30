@@ -1,0 +1,72 @@
+{
+ "hook": [
+  "Kahvesiz gün",
+  "olmaz, değil mi?"
+ ],
+ "hook2": [
+  "Kahvenin de",
+  "fırsatı var."
+ ],
+ "query": "kahve",
+ "chip": "Yeme & İçme",
+ "end": [
+  "Kahven bizden",
+  "değil ama",
+  "fırsatı burada."
+ ],
+ "music_seed": 101,
+ "items": [
+  {
+   "source": "Turkcell",
+   "initial": "T",
+   "color": "#a16207",
+   "category": "GNÇ",
+   "title": "Kahve Dünyası'nda indirim",
+   "gain": "%50 indirim",
+   "deadline": "Son gün 31 Aralık",
+   "urgent": false
+  },
+  {
+   "source": "Enpara.com",
+   "initial": "E",
+   "color": "#7c3aed",
+   "category": "Kahve",
+   "title": "Kahve keyfinin 150 TL'si iade",
+   "gain": "150 TL iade",
+   "deadline": "Son gün 31 Aralık",
+   "urgent": false
+  },
+  {
+   "source": "Mastercard",
+   "initial": "M",
+   "color": "#ea580c",
+   "category": "Kahve",
+   "title": "Starbucks'ta 500 TL yüklemeye içecek",
+   "gain": "1 içecek hediye",
+   "deadline": "Son gün 23 Aralık",
+   "urgent": false
+  },
+  {
+   "source": "Vodafone",
+   "initial": "V",
+   "color": "#dc2626",
+   "category": "Kahve",
+   "title": "Mikel Coffee'de ikinci kahve",
+   "gain": "Hediye",
+   "deadline": "Son gün 31 Ocak",
+   "urgent": false
+  },
+  {
+   "source": "Akbank",
+   "initial": "A",
+   "color": "#be123c",
+   "category": "Kahve",
+   "title": "Tchibo'da indirim",
+   "gain": "%15 indirim",
+   "deadline": "Son gün 31 Aralık",
+   "urgent": false
+  }
+ ],
+ "note": "Kampanyalar 30 Kasım 2026'da firsatopya.com'da yer alanlardan örneklerdir. Koşullar değişebilir.",
+ "slug": "2026-12-01-kahve"
+}

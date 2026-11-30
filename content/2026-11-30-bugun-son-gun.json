@@ -1,0 +1,82 @@
+{
+ "cover": {
+  "kicker": "30 Kasım · Ay sonu",
+  "title": [
+   "Bugün",
+   "son gün."
+  ],
+  "subtitle": "Bu kampanyalar bu gece bitiyor. Hâlâ vaktin var."
+ },
+ "header": "Bugün son gün",
+ "cta": {
+  "title": [
+   "Bir dahakine",
+   "bitmeden",
+   "haberin olsun."
+  ]
+ },
+ "items": [
+  {
+   "source": "İş Bankası Maximum",
+   "initial": "M",
+   "color": "#6d28d9",
+   "category": "Market",
+   "title": "Market alışverişlerine MaxiPuan",
+   "gain": "3.550 TL'ye varan puan",
+   "deadline": "Bugün son gün",
+   "urgent": true
+  },
+  {
+   "source": "Garanti BBVA Bonus",
+   "initial": "G",
+   "color": "#0f766e",
+   "category": "Market",
+   "title": "A101 Ekstra alışverişlerine bonus",
+   "gain": "1.200 TL'ye varan bonus",
+   "deadline": "Bugün son gün",
+   "urgent": true
+  },
+  {
+   "source": "ING",
+   "initial": "I",
+   "color": "#ea580c",
+   "category": "Yeme & İçme",
+   "title": "Restoran harcamalarına bonus",
+   "gain": "%20 bonus",
+   "deadline": "Bugün son gün",
+   "urgent": true
+  },
+  {
+   "source": "Mastercard",
+   "initial": "M",
+   "color": "#ea580c",
+   "category": "Seyahat",
+   "title": "Enuygun'da uçak biletine indirim",
+   "gain": "1.000 TL indirim",
+   "deadline": "Bugün son gün",
+   "urgent": true
+  },
+  {
+   "source": "Turkcell",
+   "initial": "T",
+   "color": "#a16207",
+   "category": "Hat & İnternet",
+   "title": "Dijitalden gelene 12 ay 10 GB",
+   "gain": "10 GB hediye",
+   "deadline": "Bugün son gün",
+   "urgent": true
+  },
+  {
+   "source": "Vodafone",
+   "initial": "V",
+   "color": "#dc2626",
+   "category": "Elektronik",
+   "title": "MediaMarkt'ta indirim",
+   "gain": "1.000 TL'ye varan",
+   "deadline": "Bugün son gün",
+   "urgent": true
+  }
+ ],
+ "note": "Kampanyalar 30 Kasım 2026'da firsatopya.com'da yer alanlardan örneklerdir. Koşullar değişebilir.",
+ "slug": "2026-11-30-bugun-son-gun"
+}

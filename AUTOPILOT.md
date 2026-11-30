@@ -37,7 +37,7 @@ Bu dosya, her hafta çalışan zamanlanmış görevin talimatıdır. Görev paza
 3. **JSON yaz** (`content/YYYY-MM-DD-<ad>.json`). Alanlar:
    - Ortak: `slug` (dosya adıyla aynı), `items` (her biri: `source`, `initial` (kaynağın baş harfi), `color` (renk tablosundan), `category`, `title`, `gain`, `deadline` ("Son gün 5 Aralık" ya da "Yarın son gün"), `urgent` (true/false)), `note` ("Kampanyalar <tarih>'de firsatopya.com'da yer alanlardan örneklerdir. Koşullar değişebilir.")
    - Carousel: `cover` {`kicker` (ör. "1–7 Aralık"), `title` (2 satırlık dizi), `subtitle`}, `header`, isteğe bağlı `cta.title` (3 satır). 6 kampanya ver (3+3 slayt).
-   - Reel: `hook` ve `hook2` (her biri 2 satırlık dizi, satır başına ≤ 18 karakter), `query` (arama kutusuna yazılacak kelime, ≤ 14 karakter), `chip` (kategori adı), `end` (3 satır), `music_seed` (her videoda farklı bir sayı). 5 kampanya ver; ilk 4'ü telefon listesinde, ilki bildirimde görünür.
+   - Reel: `hook` ve `hook2` (her biri 2 satırlık dizi, satır başına ≤ 18 karakter), `query` (arama kutusuna yazılacak kelime, ≤ 14 karakter), `chip` (kategori adı), `end` (3 satır), `music_seed` (her videoda farklı bir sayı). 5 kampanya ver; hepsi telefon listesinde, ilki bildirimde görünür.
 4. **Üret.** `python3 tools/render.py carousel content/<dosya>.json` ve `python3 tools/render.py reel content/<dosya>.json`. Çıktılar `out/` altında.
 5. **Kontrol et.** Her carousel slaytını ve her Reels'ten 3 kareyi (2.5 sn, 9.5 sn, 17 sn) aç ve bak: taşan yazı, boş kart, yanlış tarih yok mu?
 6. **Yayınla.** Çıktıları `media/YYYY-MM-DD/` altına kopyala, commit'le ve `main`'e push'la (commit mesajı Türkçe, kısa). Push'tan sonra raw adresinin açıldığını `curl -sI` ile doğrula.
