@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<script src="logo.js"></script>
+<style>
+/* Reels kapağı (1080×1920). Instagram profil ızgarası ortadaki 1080×1440'ı (3:4) gösterir: y 240–1680.
+   Bütün içerik y 300–1620 arasında; eski kare kırpmada (y 420–1500) başlık ve kartlar yine görünür. */
+html,body{width:1080px;height:1920px}
+.mini{position:absolute;width:560px;background:#fff;color:#0f1b3d;border-radius:28px;padding:26px 30px;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 60px rgba(5,14,44,.45)}
+</style>
+</head>
+<body>
+<div id="stage" class="stage" style="width:1080px;height:1920px"></div>
+<script>
+const D = window.DATA;
+const C = D.cover || {};
+const title = C.title || D.hook || ['Güncel', 'kampanyalar'];
+const longest = Math.max(...title.map((s) => s.length));
+const size = longest > 15 ? 104 : longest > 12 ? 118 : 132;
+const items = D.items.slice(0, 3);
+const kicker = C.kicker || D.chip || '';
+const count = C.subtitle || `${D.items.length} güncel kampanya`;
+const minis = items.map((it, k) => `
+  <div class="mini" style="left:${[70, 450, 260][k]}px;top:${[1010, 990, 1180][k]}px;transform:rotate(${[-7, 6, -2][k]}deg);z-index:${k == 2 ? 3 : 1}">
+    <div style="display:flex;gap:14px;align-items:center"><div class="bd" style="width:52px;height:52px;font-size:26px;background:${it.color}">${esc(it.initial)}</div><div style="font-size:23px;font-weight:700;color:#55627f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(it.source)}</div></div>
+    <div style="font-size:31px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(it.title)}</div>
+    <div style="display:flex;gap:12px;align-items:center"><span class="pill" style="font-size:22px;padding:7px 16px">${esc(it.gain)}</span><span style="font-size:21px;font-weight:700;color:#55627f;white-space:nowrap">${esc(it.deadline)}</span></div>
+  </div>`).join('');
+document.getElementById('stage').innerHTML = `
+  <div class="ring" style="right:-260px;top:-260px;width:760px;height:760px"></div>
+  <div class="ring" style="left:-320px;bottom:-320px;width:820px;height:820px;opacity:.7"></div>
+  <div style="position:absolute;left:80px;top:320px;display:flex;align-items:center;gap:18px">${LOGO(72)}${WORDMARK(40)}</div>
+  ${kicker ? `<div style="position:absolute;left:80px;top:450px" class="pill"><span style="display:inline-block;font-size:32px;padding:12px 26px">${esc(kicker)}</span></div>` : ''}
+  <h1 style="position:absolute;left:80px;right:80px;top:540px;margin:0;font-size:${size}px;line-height:1.02;font-weight:800;letter-spacing:-4px">${esc(title[0])}<br><span style="color:#fbbf24">${esc(title[1] || '')}</span></h1>
+  <div style="position:absolute;left:80px;top:${540 + size * 2.3}px;font-size:38px;font-weight:700;color:#dbe4ff">${esc(count)}</div>
+  ${minis}
+  <div style="position:absolute;left:80px;right:80px;top:1520px;display:flex;justify-content:space-between;align-items:center">
+    <span style="background:#fbbf24;color:#0f1b3d;font-size:36px;font-weight:800;padding:18px 36px;border-radius:999px">firsatopya.com</span>
+    <span style="font-size:28px;font-weight:700;color:#dbe4ff">Ücretsiz · App Store</span>
+  </div>`;
+</script>
+</body>
+</html>
